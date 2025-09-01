@@ -17,7 +17,10 @@ fn main() {
 
         let guess: u32 = match guess.trim().parse() {
             Ok(number) => number,
-            Err(_) => continue,
+            Err(_) => {
+                println!("Please type a number!");
+                continue 'guessing;
+            },
         };
 
         println!("You guessed: {}", guess);
